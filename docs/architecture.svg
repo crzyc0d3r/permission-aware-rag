@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="838" viewBox="0 0 960 838" role="img" aria-labelledby="title desc">
+  <title id="title">What happens to a cached release plan after access changes?</title>
+  <desc id="desc">A lead’s answer cites D1, D2 and D3. The source revokes D1 and D2 while indexed permissions are stale. A shared copy is refused, and the next query discards the cached answer and ranks again. Live checks leave only D3 from the first three candidates. Considering three extra candidates recovers D5 and D6. Reconciling the index gives the same three verified results.</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI",Arial,sans-serif;text-anchor:middle;fill:#f1f5fc}
+      .head{font-size:29px;font-weight:700;letter-spacing:-.5px}
+      .label{font-size:24px;font-weight:700;letter-spacing:-.35px}
+      .detail{font-size:20px;fill:#bfcee1}
+      .route{font-size:19px;font-weight:650}
+      .green{fill:#57e0cb}.blue{fill:#8eb5ff}.orange{fill:#ffad79}.ink{fill:#10213a}
+      .line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+    </style>
+    <g id="doc">
+      <path d="M-31-41H15L31-25V36Q31 41 26 41H-26Q-31 41-31 36Z" fill="#1a304d" stroke="currentColor" stroke-width="2"/>
+      <path d="M15-40V-25H30M-19-15H10M-19-7H18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="denied">
+      <circle r="14" fill="#422f29" stroke="#ffad79" stroke-width="2"/>
+      <path d="m-5-5 10 10m0-10-10 10" class="line" stroke="#ffad79"/>
+    </g>
+    <g id="passed">
+      <circle r="14" fill="#0e3736" stroke="#57e0cb" stroke-width="2"/>
+      <path d="m-6 0 4 4 8-9" class="line" stroke="#57e0cb"/>
+    </g>
+    <g id="hit">
+      <rect x="-32" y="-20" width="64" height="40" rx="10" fill="#123c3b" stroke="#40978c" stroke-width="1.7"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="958" height="836" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+
+  <rect x="251" y="24" width="458" height="60" rx="30" fill="#dae8fa"/>
+  <g class="line" stroke="#157f77">
+    <circle cx="294" cy="51" r="11"/><path d="m302 59 9 9"/>
+  </g>
+  <text class="label ink" x="506" y="62">Lead searches for “release plan”</text>
+  <path class="line" stroke="#57e0cb" d="M480 85v9q0 12-14 12H256q-12 0-12 14v6"/>
+  <path fill="#57e0cb" d="M237 124h14l-7 12z"/>
+
+  <text class="head green" x="244" y="166">Original answer</text>
+  <text class="detail" x="244" y="195">All three citations pass the first check.</text>
+  <g color="#57e0cb">
+    <use href="#doc" x="150" y="258"/><use href="#doc" x="244" y="258"/><use href="#doc" x="338" y="258"/>
+    <text class="label" x="150" y="282">D1</text><text class="label" x="244" y="282">D2</text><text class="label" x="338" y="282">D3</text>
+    <use href="#passed" x="177" y="227"/><use href="#passed" x="271" y="227"/><use href="#passed" x="365" y="227"/>
+  </g>
+  <text class="route green" x="244" y="332">Saved in the lead’s cache</text>
+
+  <path d="M401 258H551" class="line" stroke="#ffad79" stroke-dasharray="8 8"/>
+  <path d="M549 251v14l12-7z" fill="#ffad79"/>
+  <text class="route orange" x="480" y="213">D1 and D2</text>
+  <text class="route orange" x="480" y="238">revoked</text>
+
+  <text class="head blue" x="716" y="166">Same query, later</text>
+  <text class="detail" x="716" y="195">The source now denies two documents.</text>
+  <g color="#8eb5ff">
+    <use href="#doc" x="622" y="258"/><use href="#doc" x="716" y="258"/><use href="#doc" x="810" y="258"/>
+    <text class="label" x="622" y="282">D1</text><text class="label" x="716" y="282">D2</text><text class="label" x="810" y="282">D3</text>
+    <use href="#denied" x="649" y="227"/><use href="#denied" x="743" y="227"/><use href="#passed" x="837" y="227"/>
+  </g>
+  <text class="route orange" x="716" y="332">Discard cache and deny the old share</text>
+  <path class="line" d="M716 346v12q0 14-14 14H495q-15 0-15 15v6" stroke="#8eb5ff"/>
+  <path d="M473 390h14l-7 12z" fill="#8eb5ff"/>
+
+  <rect x="103" y="406" width="754" height="102" rx="18" fill="#1d3049" stroke="#6683aa" stroke-width="1.8"/>
+  <g class="line" stroke="#8eb5ff">
+    <path d="M139 438h59M139 456h59M139 474h59" opacity=".34"/>
+    <path d="M139 438h52M139 456h39M139 474h22" stroke-width="7"/>
+  </g>
+  <text class="label" x="520" y="441">Rank again with the stale index</text>
+  <text class="detail" x="520" y="470">Combine concept similarity (80%) and keyword coverage (20%).</text>
+  <text class="detail" x="520" y="494">Check each candidate’s current permissions and text.</text>
+  <path class="line" stroke="#57e0cb" d="M420 509v10q0 15-15 15H259q-15 0-15 15v5"/>
+  <path fill="#57e0cb" d="M237 552h14l-7 12z"/>
+  <path class="line" stroke="#8eb5ff" d="M540 509v10q0 15 15 15H701q15 0 15 15v5"/>
+  <path fill="#8eb5ff" d="M709 552h14l-7 12z"/>
+
+  <text class="head green" x="244" y="597">Top three only</text>
+  <text class="detail" x="244" y="627">D1 and D2 still take two slots.</text>
+  <text class="head blue" x="716" y="597">Three extra candidates</text>
+  <text class="detail" x="716" y="627">D5 and D6 can fill the gaps.</text>
+  <g class="label">
+    <use href="#hit" x="160" y="671"/><text x="160" y="679">D3</text>
+    <g fill="none" stroke="#627690" stroke-width="1.8" stroke-dasharray="5 6">
+      <rect x="212" y="651" width="64" height="40" rx="10"/><rect x="296" y="651" width="64" height="40" rx="10"/>
+    </g>
+    <use href="#hit" x="632" y="671"/><use href="#hit" x="716" y="671"/><use href="#hit" x="800" y="671"/>
+    <text x="632" y="679">D3</text><text x="716" y="679">D5</text><text x="800" y="679">D6</text>
+  </g>
+  <path class="line" stroke="#8eb5ff" d="M716 704v7q0 14-14 14H494q-14 0-14 14v4"/>
+  <path fill="#8eb5ff" d="M473 741h14l-7 12z"/>
+  <rect x="109" y="757" width="742" height="58" rx="29" fill="#dae8fa"/>
+  <text class="label ink" x="480" y="794">After the index refresh, the top three are D3, D5 and D6.</text>
+</svg>
