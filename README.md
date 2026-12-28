@@ -39,24 +39,11 @@ The synthetic dataset includes the same document ID in two tenants. The query us
 | `test_retrieval.py` | Checks context and citations across tenants, grants, revocations, missing policies, outages, deletions and content changes. |
 | `requirements.txt` | Records the standard-library runtime. |
 
-```mermaid
-flowchart TD
-    S[Document source and directory] -->|Events and reconciliation| I[Paragraphs, vectors and copied ACLs]
-    U[Authenticated account and query] --> C{Cached answer?}
-    C -->|Miss or stale| R[Rank by concept and keyword scores]
-    I -->|Tenant and optional ACL filter| R
-    R --> V[Check current access and content for each source]
-    S --> V
-    C -->|Hit| H[Revalidate every citation]
-    D[Open shared answer] --> H
-    S --> H
-    H -->|All verified| A[Return cited text]
-    H -->|Any failure| B[Reject share or discard cache entry]
-    B -->|Retry query only| R
-    V -->|Verified chunks only| A
-```
-
 ## How the experiment works
+
+![Revoking D1 and D2 invalidates the cached answer. A new search returns D3 alone, or D3, D5 and D6 when it considers extra candidates.](docs/architecture.svg)
+
+The index keeps a copy of the access rules so it can filter candidates quickly. The document source has the final say. A fresh search can drop individual chunks, but a saved answer is reusable only while **every citation** passes the current access and content checks. If a check fails, a query runs a new search and a request to open the old shared answer is denied.
 
 - `post` ranks within the tenant, then authorizes. `two-stage` also checks the copied ACL before either scoring channel. Both require current authorization before composing context. Increase `extra` to trade more source checks for recall.
 - Vectors are normalized counts with three synonym mappings. Ranking weights cosine similarity at 80% and exact query token coverage at 20%. These choices make scores reproducible on a laptop.
